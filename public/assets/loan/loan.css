@@ -1,0 +1,101 @@
+/* loan.css - place in same folder as loan.html */
+
+/* Base page */
+body {
+color: #222;
+  font-family: monospace;
+  background: linear-gradient(135deg, #f0f6ff 0%, #aed6fd 100%);
+  min-height: 100vh;
+background-attachment: fixed;
+}
+/* Navbar match */
+.navbar { background: #002244; padding: 12px 24px; }
+.navbar-brand { color:#fff; font-weight:700; letter-spacing:0.6px; }
+
+/* HERO */
+.hero-card { background: rgba(255,255,255,0.9); border-radius:14px; box-shadow: 0 12px 40px rgba(3, 27, 70, 0.08); }
+.hero-img { max-height:140px; object-fit:cover; border-radius:8px; }
+
+/* Info cards */
+.info-card { background: #fff; border-radius:10px; box-shadow:0 6px 20px rgba(14, 30, 50, 0.05); text-align:left; }
+.icon-circle { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; }
+
+/* Steps */
+.step { background: rgba(255,255,255,0.95); border-radius:10px; box-shadow:0 8px 28px rgba(2,20,50,0.04); }
+.step-number { width:38px; height:38px; background:#0d47a1; color:#fff; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; font-weight:700; }
+
+/* Calculator and cards */
+.calc-card { background:#fff; border-radius:12px; box-shadow:0 12px 30px rgba(2,20,50,0.05); }
+.loan-card { background:#fff; border-radius:12px; box-shadow:0 8px 20px rgba(2,20,50,0.04); }
+
+/* Eligibility & pitch */
+.eligibility-card, .pitch-card { background:#fff; border-radius:12px; box-shadow:0 10px 30px rgba(2,20,50,0.04); }
+
+/* Buttons */
+.btn-primary { background: linear-gradient(90deg,#0056b3,#007bff); border:none; }
+.btn-outline-primary { border-color: rgba(0,86,179,0.15); }
+
+/* Modal */
+.modal-content { border-radius:12px; overflow:hidden; }
+
+/* Animation keyframes */
+@keyframes floatUp {
+  from { opacity:0; transform: translateY(20px) scale(.995); }
+  to { opacity:1; transform: translateY(0) scale(1); }
+}
+@keyframes pop {
+  from { opacity:0; transform: scale(.96); }
+  to { opacity:1; transform: scale(1); }
+}
+
+/* Apply animations to important elements */
+.hero-card { animation: pop 600ms ease both; }
+.info-card { animation: floatUp 700ms ease both; }
+.step { animation: floatUp 750ms ease both; }
+.calc-card, .loan-card, .eligibility-card, .pitch-card { animation: pop 700ms ease both; }
+
+/* Staggered animation for loan cards */
+.loan-card:nth-child(1){ animation-delay: 0.05s; }
+.loan-card:nth-child(2){ animation-delay: 0.12s; }
+.loan-card:nth-child(3){ animation-delay: 0.18s; }
+
+/* form inputs subtle focus */
+.form-control:focus { border-color:#003366 !important; box-shadow:0 0 10px rgba(0,51,102,0.12) !important; }
+
+/* small helpers */
+.small-muted { color:#6b7280; }
+
+/* responsive tweaks */
+@media (max-width:767px){
+  .hero-img{ display:none; }
+}
+
+/* Enhanced animation and hover effects */
+.loan-card:hover, .info-card:hover, .step:hover {
+  transform: translateY(-6px);
+  transition: all 0.3s ease;
+  box-shadow: 0 12px 30px rgba(0, 60, 130, 0.12);
+}
+
+/* Match the dashboard and transfer section */
+body {
+  background: linear-gradient(135deg, #eef5ff 0%, #a6c9ff 100%);
+}
+
+/* Beautiful form focus effect */
+.form-control:focus, .form-select:focus {
+  border-color: #002244 !important;
+  box-shadow: 0 0 8px rgba(0, 34, 68, 0.3) !important;
+}
+
+/* Hero animation */
+.hero-card {
+  animation: pop 0.8s ease-out both;
+}
+
+/* Smooth button hover */
+.btn-primary:hover {
+  background: linear-gradient(90deg, #003b80, #0056b3);
+  transform: scale(1.03);
+  transition: all 0.3s ease;
+}

@@ -1,0 +1,109 @@
+*{
+  font-family:monospace;
+}
+.navbar {
+    background-color: #002244;
+    padding: 15px 30px;
+  }
+
+  .navbar-brand {
+    color: white;
+    font-size: 1.6rem;
+    font-weight: bold;
+  }
+
+  .customer-care .dropdown-toggle {
+    color: white;
+    font-size: 1.5rem;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+  }
+
+  .customer-care .dropdown-toggle:hover {
+    color: #00bfff;
+  }
+
+  .dropdown-menu {
+    min-width: 200px;
+  }
+
+  .dropdown-item i {
+    margin-right: 8px;
+  }
+
+  @media (max-width: 767.98px) {
+    .navbar-brand {
+      font-size: 1.3rem;
+    }
+
+    .customer-care .dropdown-toggle {
+      font-size: 1.3rem;
+    }
+
+    .dropdown-menu {
+      right: 0;
+      left: auto;
+    }
+  }
+
+/* Default input style */
+.form-control {
+  color: #0a0909;            
+  border: 1px solid #333;    
+}
+
+
+.form-control:focus {
+  border-color: #111;      
+  box-shadow: 0 0 1px #000; 
+  
+  color: #080808;             
+}
+
+
+/* crypto css */
+/* add and wuthdraw section */
+.custom-box {
+ 
+  color: #fff; 
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 0 1px #000; 
+}
+
+.custom-box:hover {
+  transform: translateY(-5px);
+  
+}
+
+
+/* real-estate css */
+
+ .card {
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: none;
+      border-radius: 12px;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+    .card img {
+      height: 220px;
+      object-fit: cover;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    .buy-btn {
+      background-color: #198754;
+      border: none;
+      transition: background-color 0.3s;
+    }
+    .buy-btn:hover {
+      background-color: #157347;
+    }
+
+    footer {
+      background: #111827;
+    }

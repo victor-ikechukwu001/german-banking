@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loans — MyBank</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS: loan.css -->
+  <link rel="stylesheet" href="loan.css">
+</head>
+<body>
+
+  <!-- NAV (reuse your app navbar style) -->
+  <nav class="navbar">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+      <a class="navbar-brand" href="#">MyBank</a>
+      <div class="customer-care">
+        <a class="text-white" href="#" title="Customer Care"><i class="bi bi-headset fs-4"></i></a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+
+    <!-- HERO -->
+    <section class="hero-card p-4 rounded-4 mb-4">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="display-6 fw-bold mb-2">Quick, Flexible Loans — Built for You</h1>
+          <p class="lead text-muted mb-3">Low rates, fast approvals and flexible repayment options to help you achieve your goals — whether it's starting a business, paying tuition, or handling unexpected expenses.</p>
+
+          <div class="d-flex gap-3">
+            <a href="#calculator" class="btn btn-primary btn-lg">Calculate Loan</a>
+            <button id="startApply" class="btn btn-outline-primary btn-lg">Apply Now</button>
+          </div>
+        </div>
+
+        <div class="col-md-4 text-center d-none d-md-block">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0" alt="loan" class="img-fluid rounded shadow-sm hero-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="info-card p-3 rounded-3">
+          <div class="icon-circle bg-primary text-white mb-2"><i class="bi bi-clock-history"></i></div>
+          <h5 class="fw-bold">Fast Approval</h5>
+          <p class="text-muted mb-0">Decisions in minutes — funds in as little as 24 hours.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="info-card p-3 rounded-3">
+          <div class="icon-circle bg-success text-white mb-2"><i class="bi bi-percent"></i></div>
+          <h5 class="fw-bold">Competitive Rates</h5>
+          <p class="text-muted mb-0">Transparent rates with no hidden fees.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="info-card p-3 rounded-3">
+          <div class="icon-circle bg-info text-white mb-2"><i class="bi bi-card-checklist"></i></div>
+          <h5 class="fw-bold">Flexible Terms</h5>
+          <p class="text-muted mb-0">Repayment options from 3 months up to 5 years.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="mb-5">
+      <h4 class="fw-bold mb-3">How It Works</h4>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="step p-3 rounded-3">
+            <div class="step-number">1</div>
+            <h6 class="mt-2">Check Eligibility</h6>
+            <p class="text-muted small">Quick form to match you with the right loan products.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="step p-3 rounded-3">
+            <div class="step-number">2</div>
+            <h6 class="mt-2">Choose Terms</h6>
+            <p class="text-muted small">Pick the amount and repayment period that suits you.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="step p-3 rounded-3">
+            <div class="step-number">3</div>
+            <h6 class="mt-2">Get Approved</h6>
+            <p class="text-muted small">Verify identity, sign digitally, and receive funds.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOAN CALCULATOR & PRODUCT CARDS -->
+    <section id="calculator" class="row g-4 mb-5">
+      <!-- calculator -->
+      <div class="col-lg-6">
+        <div class="card p-4 rounded-4 shadow-sm calc-card">
+          <h5 class="fw-bold mb-3">Loan Calculator</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Loan Amount</label>
+            <input id="loanAmount" type="number" value="50000" class="form-control" min="1000" step="100">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Term (months)</label>
+            <select id="loanTerm" class="form-select">
+              <option value="6">6 months</option>
+              <option value="12">12 months</option>
+              <option value="24" selected>24 months</option>
+              <option value="36">36 months</option>
+              <option value="60">60 months</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Interest Rate (annual %)</label>
+            <input id="interestRate" type="number" value="12" class="form-control" step="0.1">
+            <div class="form-text">Adjust rate to see effects on monthly payment.</div>
+          </div>
+
+          <div class="d-flex gap-3 align-items-center">
+            <button id="calcBtn" class="btn btn-primary">Calculate</button>
+            <button id="saveQuote" class="btn btn-outline-primary">Save Quote</button>
+            <div class="ms-auto text-end">
+              <div class="small text-muted">Estimated monthly</div>
+              <div id="monthlyPayment" class="fw-bold fs-5"> $0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- loan products -->
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="loan-card p-3 rounded-3 shadow-sm">
+              <h6 class="fw-bold">Starter Loan</h6>
+              <p class="text-muted small mb-2">Up to  $200,000 • Short term</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div><strong>Rate</strong><div class="small text-muted">10% p.a.</div></div>
+                <button class="btn btn-sm btn-outline-primary selectLoan" data-amount="100000" data-rate="10">Select</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="loan-card p-3 rounded-3 shadow-sm">
+              <h6 class="fw-bold">Business Boost</h6>
+              <p class="text-muted small mb-2">Up to  $5,000,000 • For small business</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div><strong>Rate</strong><div class="small text-muted">13% p.a.</div></div>
+                <button class="btn btn-sm btn-outline-primary selectLoan" data-amount="500000" data-rate="13">Select</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="loan-card p-3 rounded-3 shadow-sm">
+              <h6 class="fw-bold">Education Loan</h6>
+              <p class="text-muted small mb-2">Flexible repayment • Low rates</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <div><strong>Rate</strong><div class="small text-muted">9.5% p.a.</div></div>
+                <button class="btn btn-sm btn-outline-primary selectLoan" data-amount="200000" data-rate="9.5">Select</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ELIGIBILITY + CTA -->
+    <section class="row g-4 mb-5">
+      <div class="col-md-6">
+        <div class="card p-3 rounded-3 eligibility-card">
+          <h5 class="fw-bold">Am I eligible?</h5>
+          <ul class="text-muted small">
+            <li>At least 18 years old</li>
+            <li>Valid ID and bank verification</li>
+            <li>Minimum monthly income (varies by product)</li>
+            <li>Good payment history preferred</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card p-3 rounded-3 pitch-card">
+          <h5 class="fw-bold">Why choose our loans?</h5>
+          <ul class="text-muted small">
+            <li>Fast digital approval — apply in minutes</li>
+            <li>Flexible repayment options</li>
+            <li>Transparent fees and customer support</li>
+          </ul>
+          <div class="mt-3">
+            <button id="applyNow" class="btn btn-lg btn-primary">Apply in minutes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- APPLY MODAL -->
+  <div class="modal fade" id="applyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header bg-primary text-white">
+          <h5 class="modal-title">Loan Application</h5>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="loanForm" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Full name</label>
+              <input id="appName" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input id="appEmail" type="email" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              <input id="appPhone" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Amount requested</label>
+              <input id="appAmount" type="number" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Repayment months</label>
+              <select id="appTerm" class="form-select">
+                <option value="12">12</option>
+                <option value="24" selected>24</option>
+                <option value="36">36</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Monthly income</label>
+              <input id="appIncome" type="number" class="form-control" required>
+            </div>
+
+            <div class="col-12 text-end mt-3">
+              <button type="submit" class="btn btn-success">Submit Application</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS TOAST -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+    <div id="applyToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">Application submitted — we'll get back to you within 24 hours.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS: loan.js -->
+  <script src="loan.js"></script>
+</body>
+</html>

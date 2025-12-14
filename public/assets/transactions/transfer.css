@@ -1,0 +1,193 @@
+
+   /* GENERAL STYLES */
+ 
+body {
+  color: #222;
+  font-family: monospace;
+  background: linear-gradient(135deg, #f0f6ff 0%, #aed6fd 100%);
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+button {
+  font-weight: 500;
+}
+
+@media (max-width: 576px) {
+  h2 {
+    font-size: 1.6rem;
+  }
+  button {
+    font-size: 0.9rem;
+  }
+}
+
+/* 
+   LOCAL TRANSFER SECTION STYLES */
+/* 📦 Form Fields */
+.form-control,
+.form-select {
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  box-shadow: none;
+  transition: all 0.3s ease-in-out;
+}
+
+.form-control {
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #024485 !important;
+  box-shadow: 0 0 5px rgba(0, 51, 102, 0.4) !important;
+  outline: none !important;
+}
+
+/* 🔘 Buttons */
+.btn-primary {
+  background: linear-gradient(90deg, #0056b3, #007bff);
+  border: none;
+  border-radius: 8px;
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #004080, #0069d9);
+  transform: scale(1.02);
+}
+
+/* 🏷️ Header Title */
+.header-title {
+  font-weight: 700;
+  color: #0056b3;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ✅ Modal Success Message */
+.modal-content {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 0 15px rgba(0, 123, 255, 0.3);
+}
+
+#successMessage {
+  background-color: #d1e7dd;
+  border: 1px solid #badbcc;
+  color: #0f5132;
+  font-weight: 600;
+}
+
+/* 📜 Footer */
+footer {
+  text-align: center;
+  color: #6c757d;
+  margin-top: 40px;
+}
+
+  /* 🌍 FOREIGN TRANSFER SECTION STYLES */
+  
+
+/* 🌐 Transfer Container */
+.transfer-container {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  margin-top: 4rem;
+}
+
+/* 🌎 Header Icon */
+.header-icon {
+  font-size: 2rem;
+  color: #003366;
+}
+
+/* 🏦 Foreign Form Fields */
+.form-control:focus {
+  border-color: #003366 !important;
+  box-shadow: 0 0 6px rgba(0, 51, 102, 0.3);
+}
+
+/* 💱 Currency Flags */
+.currency-flag {
+  width: 24px;
+  height: 18px;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+
+/* 🔄 Conversion Rate Text */
+#conversionRate {
+  font-size: 0.9rem;
+  color: #555;
+  font-style: italic;
+}
+
+/* 💳 Foreign Transfer Buttons */
+.btn-primary.foreign-btn {
+  background-color: #003366;
+  border: none;
+  transition: 0.3s ease;
+}
+
+.btn-primary.foreign-btn:hover {
+  background-color: #0055a5;
+  transform: scale(1.02);
+}
+
+/* 🪟 Foreign Modal Header */
+.modal-header.foreign {
+  background: #003366;
+  color: white;
+}
+
+/* 🌟 Fade Up Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply to both Transfer and Foreign Transfer sections */
+.transfer-card,
+.transfer-container {
+  animation: fadeUp 1.2s ease-in-out;
+}
+
+/* Staggered form field animation */
+.transfer-card .form-control,
+.transfer-container .form-control {
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+/* Delay each input slightly for a nice wave effect */
+.transfer-card .form-control:nth-child(1),
+.transfer-container .form-control:nth-child(1) { animation-delay: 0.1s; }
+.transfer-card .form-control:nth-child(2),
+.transfer-container .form-control:nth-child(2) { animation-delay: 0.2s; }
+.transfer-card .form-control:nth-child(3),
+.transfer-container .form-control:nth-child(3) { animation-delay: 0.3s; }
+.transfer-card .form-control:nth-child(4),
+.transfer-container .form-control:nth-child(4) { animation-delay: 0.4s; }
+.transfer-card .form-control:nth-child(5),
+.transfer-container .form-control:nth-child(5) { animation-delay: 0.5s; }
+
+/* Fade-in for header and button */
+.header-title,
+.header-icon,
+.btn-primary {
+  animation: fadeUp 1.3s ease-in-out;
+  animation-delay: 0.2s;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+

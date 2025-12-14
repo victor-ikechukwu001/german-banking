@@ -1,0 +1,222 @@
+body {
+  font-family: monospace;
+  background: linear-gradient(135deg, #eaf3ff 0%, #90c9ff 100%);
+  min-height: 100vh;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/*header starts here */
+.navbar {
+    background-color: #002244;
+    padding: 15px 30px;
+    animation: fadeSlideDown 1s ease-out;
+  }
+
+  .navbar-brand {
+    color: white;
+    font-size: 1.6rem;
+    font-weight: bold;
+  }
+
+  .customer-care .dropdown-toggle {
+    color: white;
+    font-size: 1.5rem;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+  }
+
+  .customer-care .dropdown-toggle:hover {
+    color: #00bfff;
+  }
+
+  .dropdown-menu {
+    min-width: 200px;
+  }
+
+  .dropdown-item i {
+    margin-right: 8px;
+  }
+
+  @media (max-width: 767.98px) {
+    .navbar-brand {
+      font-size: 1.3rem;
+    }
+
+    .customer-care .dropdown-toggle {
+      font-size: 1.3rem;
+    }
+
+    .dropdown-menu {
+      right: 0;
+      left: auto;
+    }
+  }
+
+/*header ends here*/
+
+
+
+/* 💰 Balance Box */
+.balance-box {
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  animation: fadeInPop 1.2s ease-out;
+
+}
+
+/* 💳 Transfer Section */
+.transfer-card {
+  border: none;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.6); /* slightly transparent white for modern look */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px); /* subtle glass effect */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.transfer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 51, 102, 0.15);
+
+}
+
+.action-box {
+  background-color: rgba(255, 255, 255, 0.7); /* same as balance & services */
+  border-radius: 12px;
+  transition: transform 0.3s ease, background-color 0.3s;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  animation: fadeUp 1.4s ease-in-out;
+}
+
+  .action-box:nth-child(1) { animation-delay: 0.2s; }
+  .action-box:nth-child(2) { animation-delay: 0.4s; }
+  .action-box:nth-child(3) { animation-delay: 0.6s; }
+
+.action-box:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-4px);
+  cursor: pointer;
+}
+
+/* services section starts here*/
+
+ .service-box {
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  transition: transform 0.3s ease, background-color 0.3s;
+  animation: slideInLeft 1.3s ease-in-out;
+}
+
+  .service-box:nth-child(odd) { animation-delay: 0.2s; }
+  .service-box:nth-child(even) { animation-delay: 0.4s; }
+
+.service-box:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-4px);
+  cursor: pointer;
+}
+  
+  @media (max-width: 576px) {
+    .service-box p {
+      font-size: 0.75rem;
+    }
+  }
+  
+
+/* service section ends here*/
+
+/* 🌟 GLOBAL ANIMATIONS */
+
+/* Smooth fade & slide from top */
+@keyframes fadeSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtle pop-up effect */
+@keyframes fadeInPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Gentle fade upward */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide in from left for extra polish */
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* Bottom Navigation Bar*/
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 20px; /* <-- space from the bottom */
+    left: 0;
+    right: 0;
+    width: 90%; /* smaller width so it's not full screen */
+    margin: 0 auto; /* center it horizontally */
+    height: 60px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    border: 1px solid #e0e0e0;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    animation: fadeUp 1.5s ease-out;
+
+  }
+  
+  .bottom-nav a {
+    text-decoration: none;
+    color: #333;
+    font-size: 0.75rem;
+    text-align: center;
+    flex: 1;
+  }
+  
+  .bottom-nav i {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 2px;
+  }
+  
+  .bottom-nav.hide {
+    transform: translateY(150%); /* slide down off view */
+  }
+  
+  /*Bottom Navigation Bar ends */
+
